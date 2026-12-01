@@ -1,0 +1,38 @@
+{
+  "request": {
+    "scans": [
+      {
+        "stage": "accepted",
+        "minute": 10
+      },
+      {
+        "stage": "delivered",
+        "minute": 40
+      },
+      {
+        "stage": "in_transit",
+        "minute": 45
+      },
+      {
+        "stage": "delivered",
+        "minute": 40
+      }
+    ]
+  },
+  "result": {
+    "latest_stage": "delivered",
+    "missing_prior_stages": [
+      "out_for_delivery"
+    ],
+    "issues": [
+      {
+        "index": 3,
+        "reason": "duplicate"
+      },
+      {
+        "index": 2,
+        "reason": "stage_regression"
+      }
+    ]
+  }
+}

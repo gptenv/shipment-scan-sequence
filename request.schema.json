@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scans": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "in_transit",
+              "out_for_delivery",
+              "delivered"
+            ]
+          },
+          "minute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "stage",
+          "minute"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "scans"
+  ],
+  "additionalProperties": false
+}
